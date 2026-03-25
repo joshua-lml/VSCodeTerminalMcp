@@ -1,0 +1,56 @@
+{
+  "name": "vscode-terminal-mcp",
+  "displayName": "Terminal MCP Server",
+  "description": "MCP server that exposes VS Code terminal control to Claude and other MCP clients",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "terminalMcp.showUrl",
+        "title": "Terminal MCP: Show Server URL"
+      },
+      {
+        "command": "terminalMcp.restart",
+        "title": "Terminal MCP: Restart Server"
+      }
+    ],
+    "configuration": {
+      "title": "Terminal MCP",
+      "properties": {
+        "terminalMcp.port": {
+          "type": "number",
+          "default": 6010,
+          "description": "Port for the MCP server to listen on"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outfile=out/extension.js --external:vscode --platform=node --target=node18 --sourcemap",
+    "watch": "npm run build -- --watch",
+    "vscode:prepublish": "npm run build -- --minify"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "express": "^4.18.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.0",
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.93.0",
+    "@vscode/vsce": "^3.7.1",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.0.0"
+  }
+}

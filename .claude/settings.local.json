@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:gist.github.com)",
+      "mcp__vscode-terminal__list_terminals",
+      "mcp__vscode-terminal__run_command",
+      "mcp__vscode-terminal__create_terminal"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "vscode-terminal": {
+      "type": "http",
+      "url": "http://localhost:6009/VSCodeTerminalMcp/mcp"
+    }
+  }
+}
